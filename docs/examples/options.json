@@ -1,0 +1,33 @@
+{
+  "years": [
+    2026,
+    2025,
+    2024
+  ],
+  "inspections": [
+    {
+      "id": "film",
+      "label": "包装薄膜"
+    },
+    {
+      "id": "carton",
+      "label": "包装&塑料纸箱箱"
+    },
+    {
+      "id": "package",
+      "label": "包装机浪费(皮包)"
+    },
+    {
+      "id": "sampling",
+      "label": "包装取样浪费"
+    },
+    {
+      "id": "rope",
+      "label": "2#绳带浪费"
+    },
+    {
+      "id": "pae",
+      "label": "PAE取样"
+    }
+  ]
+}
