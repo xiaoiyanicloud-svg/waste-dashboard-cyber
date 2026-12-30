@@ -9,7 +9,7 @@ type HitTarget = {
   id: string; label: string; x: number; y: number; r: number
   wx: number; wz: number
   weightKg: number; paidKg?: number; recoveryKg?: number; sharePct: number
-  topCat?: string; insight?: string; kind: 'dept' | 'paid' | 'recovery'; link?: boolean
+  topCat?: string; kind: 'dept' | 'paid' | 'recovery'; link?: boolean
 }
 type Camera = {
   yaw: number; pitch: number; zoom: number
@@ -19,7 +19,7 @@ type Camera = {
 const MODES: { id: Mode; label: string }[] = [
   { id: 'factory', label: '全域孪生' },
   { id: 'value', label: '价值博弈' },
-  { id: 'matrix', label: '12类星环' }
+  { id: 'matrix', label: '12类废料' }
 ]
 
 const C = {
@@ -381,26 +381,20 @@ export function TwinCore({ data, link }: { data: Board<'solid'>; link: string })
       }
       const sum = paid + rec
       const recRate = sum > 0 ? rec / sum * 100 : 0
-      const insight = sum <= 0 ? '暂无固废记录'
-        : paid > rec ? `付费占比偏高 · 重点管控${topCat || '付费项'}`
-        : `高值回收标杆 · 回收率 ${pct(recRate, 1)}`
       return {
         id: 'dept-' + di, label, weightKg: sum, paidKg: paid, recoveryKg: rec,
-        sharePct: total > 0 ? sum / total * 100 : 0, recRate, topCat, insight
+        sharePct: total > 0 ? sum / total * 100 : 0, recRate, topCat
       }
     })
     const cats = ranking.map(r => {
       const wKg = r.weightKg ?? 0
       const isPaid = r.treatment === 'paid'
       const isChips = r.id === 'chips' || r.label === '废薯片'
-      const insight = isChips ? '头号降本杠杆 · 建议下钻产线溯源'
-        : isPaid ? '付费环保支出项 · 建议优先减量'
-        : '可变卖回收品类 · 维持分拣纯度'
       return {
         id: r.id, label: r.label, weightKg: wKg,
         kind: (isPaid ? 'paid' : 'recovery') as 'paid' | 'recovery',
         sharePct: total > 0 ? wKg / total * 100 : 0,
-        link: isChips, insight
+        link: isChips
       }
     })
     const chips = cats.find(c => c.link)
@@ -683,7 +677,7 @@ export function TwinCore({ data, link }: { data: Board<'solid'>; link: string })
             id: dept.id, label: dept.label, x: topPt.x, y: topPt.y + 24 * topPt.s,
             r: Math.max(26, 40 * topPt.s), wx: dx, wz: dz,
             weightKg: dept.weightKg, paidKg: dept.paidKg, recoveryKg: dept.recoveryKg,
-            sharePct: dept.sharePct, topCat: dept.topCat, insight: dept.insight,
+            sharePct: dept.sharePct, topCat: dept.topCat,
             kind: isPaidDom ? 'paid' : 'recovery'
           })
           labelsToDraw.push({
@@ -730,13 +724,11 @@ export function TwinCore({ data, link }: { data: Board<'solid'>; link: string })
         const rTop = proj([1.44, 0.14 + recH, -0.35])
         hits.push({
           id: 'val-paid', label: '付费环保处置', x: pTop.x, y: pTop.y + 24 * pTop.s, r: 42 * pTop.s,
-          wx: -1.44, wz: -0.35, weightKg: m.paidKg, sharePct: m.paidShare,
-          insight: m.chips ? `废薯片占付费总量的 ${pct(m.chipsPaidShare, 1)}` : '关注付费减量机会', kind: 'paid'
+          wx: -1.44, wz: -0.35, weightKg: m.paidKg, sharePct: m.paidShare, kind: 'paid'
         })
         hits.push({
           id: 'val-rec', label: '变卖回收（浪费品）', x: rTop.x, y: rTop.y + 24 * rTop.s, r: 42 * rTop.s,
-          wx: 1.44, wz: -0.35, weightKg: m.recKg, sharePct: m.recShare,
-          insight: '纸箱与薯片袋为主要回收来源', kind: 'recovery'
+          wx: 1.44, wz: -0.35, weightKg: m.recKg, sharePct: m.recShare, kind: 'recovery'
         })
         labelsToDraw.push({ x: pTop.x, y: pTop.y - 26, anchorY: pTop.y, text: '付费环保处置', sub: `${fmt(m.paidKg, 1)} kg · ${pct(m.paidShare, 1)}`, color: '#ffd28a', active: pAct, z: pTop.z })
         labelsToDraw.push({ x: rTop.x, y: rTop.y - 26, anchorY: rTop.y, text: '变卖回收', sub: `${fmt(m.recKg, 1)} kg · ${pct(m.recShare, 1)}`, color: '#8ef7d2', active: rAct, z: rTop.z })
@@ -746,8 +738,7 @@ export function TwinCore({ data, link }: { data: Board<'solid'>; link: string })
           const cBot = proj([-1.08, 0.04, 1.38])
           hits.push({
             id: 'val-chips', label: `首要痛点 · ${m.chips.label}`, x: cTop.x, y: cTop.y + 18 * cTop.s, r: 34 * cTop.s,
-            wx: -1.08, wz: 1.38, weightKg: m.chips.weightKg, sharePct: m.chips.sharePct,
-            insight: `占付费处置 ${pct(m.chipsPaidShare, 1)} · 点击直达产线浪费`, kind: 'paid', link: true
+            wx: -1.08, wz: 1.38, weightKg: m.chips.weightKg, sharePct: m.chips.sharePct, kind: 'paid', link: true
           })
           labelsToDraw.push({
             x: cBot.x - 16, y: cBot.y + 26, anchorY: cBot.y + 6,
@@ -796,7 +787,7 @@ export function TwinCore({ data, link }: { data: Board<'solid'>; link: string })
           hits.push({
             id: cat.id, label: cat.label, x: topPt.x, y: topPt.y + 14 * topPt.s, r: Math.max(18, 25 * topPt.s),
             wx: cx3, wz: cz3, weightKg: cat.weightKg, sharePct: cat.sharePct,
-            insight: cat.insight, kind: cat.kind, link: cat.link
+            kind: cat.kind, link: cat.link
           })
           if (cat.link) {
             drawCometArc(ctx, [cx3, 0.32 + h3 * 0.65, cz3], [cx3 * 0.45, 1.56, cz3 * 0.45], [0, 1.04, 0], C.gold, [255, 250, 224], proj, t, 0, active, 2)
@@ -1151,7 +1142,6 @@ export function TwinCore({ data, link }: { data: Board<'solid'>; link: string })
         <b>{activeTarget.label}{activeTarget.link ? ' · 点击下钻产线' : lockedId === activeTarget.id ? ' · 已锁定聚焦' : ''}</b>
         <div><span>重量占比</span><strong>{fmt(activeTarget.weightKg, 1)} kg · {pct(activeTarget.sharePct, 1)}</strong></div>
         {activeTarget.paidKg !== undefined && <div><span>付费 / 回收</span><strong>{fmt(activeTarget.paidKg, 1)} / {fmt(activeTarget.recoveryKg, 1)} kg</strong></div>}
-        {activeTarget.insight && <div><span>AI 诊断</span><strong>{activeTarget.insight}</strong></div>}
       </div>}
     </div>
     <div className="twin-foot">

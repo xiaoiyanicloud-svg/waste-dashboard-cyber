@@ -146,9 +146,9 @@ a.rank-row:hover{background:linear-gradient(90deg,rgba(41,199,255,.17) 0%,rgba(4
   grid-template-columns:minmax(0,1fr) minmax(0,1.48fr) minmax(0,1fr);
   grid-template-rows:var(--sr) var(--sr) var(--sb);
   grid-template-areas:
-    "disposal twin stacks"
-    "recovery twin daily"
-    "top3 rank rank";
+    "disposal twin top3"
+    "recovery twin stacks"
+    "rank rank daily";
 }
 .solid-disposal{grid-area:disposal}
 .solid-recovery{grid-area:recovery}

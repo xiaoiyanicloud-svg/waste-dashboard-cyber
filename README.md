@@ -1,4 +1,4 @@
-# 浪费统计看板 · 赛博科技版（PepsiCo Smart Dashboard）
+# 浪费统计看板 · 百事（PepsiCo Smart Dashboard）
 
 基于《浪费统计看板设计 1.pptx》三页原型开发的独立赛博未来科技风前端看板（保留百事食品品牌配色与全套 29 项原子功能能力：固废分析 10 项、产线浪费管理 11 项、产线 Scrap 明细 8 项）。
 
@@ -14,8 +14,8 @@
 
 ## 如何使用
 
-- 双击 **`浪费统计看板-赛博科技版.html`** 即可离线演示（内含页面、样式、3D 引擎与演示数据，无需联网或安装 Node.js）。
-- 打开 **`验收报告-赛博科技版.html`** 查阅 Chrome / Edge 双浏览器验收记录与实机截图。
+- 双击 **`浪费统计看板-百事.html`** 即可离线演示（内含页面、样式、3D 引擎与演示数据，无需联网或安装 Node.js）。
+- 打开 **`验收报告-百事.html`** 查阅 Chrome / Edge 双浏览器验收记录与实机截图。
 - 生产部署时将 `dist/` 下全部文件（带内容哈希的 `app.<hash>.js`、`app.<hash>.css`）放到同一静态站点目录，正式接口配置与安全响应头见 [接口说明](docs/API.md) 与 [部署说明](docs/DEPLOY.md)。
 - [OpenAPI 3.1 草案](docs/openapi.json) 与 [示例响应](docs/examples/) 由源码自动生成；[逐项对照](docs/SCOPE.md) 记录了原稿口径说明。
 
@@ -39,7 +39,7 @@ npm run preview
 
 - `npm run check`：严格 TypeScript 检查（`tsc --noEmit`）
 - `npm test`：17 项数据契约与跨页全口径勾稽单测
-- `npm run build`：生成 `dist/` 与离线单文件 `浪费统计看板-赛博科技版.html`
+- `npm run build`：生成 `dist/` 与离线单文件 `浪费统计看板-百事.html`
 - `npm run test:browser`：Chrome + Edge 双浏览器离线、触控、HTTP 容错、CSP、无障碍、像素对比度及 22 视口 × 3 页（132 组）布局验收
 
 第三方开源许可见 [THIRD-PARTY-NOTICES.txt](docs/THIRD-PARTY-NOTICES.txt)。

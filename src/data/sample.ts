@@ -1,6 +1,6 @@
 // Fully reconciled demonstration dataset for the PepsiCo Cyber Smart Dashboard.
 // Every metric across Solid, Line, and Scrap views reconciles to the same 30-day ledger
-// (2025-11-16 ~ 2025-12-15, MTD 2025-12-01 ~ 2025-12-15). Synthetic figures only.
+// (2026-11-16 ~ 2026-12-15, MTD 2026-12-01 ~ 2026-12-15). Synthetic figures only.
 import type { Catalog, Envelope, Filter, Matrix, Page, Waterfall } from './contract.ts'
 import { groups, shifts, setValue } from './contract.ts'
 import { dayCount } from './route.ts'
@@ -36,14 +36,14 @@ const matrix=(labels:string[],names:readonly string[],rows:number[][],unit=''):M
   labels, unit, series:names.map((label,i)=>({ id:label, label, values:rows[i] }))
 })
 function dates(period:string,count:number,stepDays=1) {
-  const [year=2025,month=12,day] = period ? period.split('-').map(Number) : []
+  const [year=2026,month=12,day] = period ? period.split('-').map(Number) : []
   const last = day ?? (period ? dayCount(year,month) : 15)
   return Array.from({length:count},(_,i)=>new Date(Date.UTC(year,month-1,last-(count-1-i)*stepDays))
     .toISOString().slice(0,10))
 }
 
 // ---------------------------------------------------------------------------
-// 1. Solid Waste Ledger (Whole Plant, 30 days: 2025-11-16 ~ 2025-12-15)
+// 1. Solid Waste Ledger (Whole Plant, 30 days: 2026-11-16 ~ 2026-12-15)
 // ---------------------------------------------------------------------------
 const departments=['生产一车间','生产二车间','包装车间','仓储物流'] as const
 type CatDef={
@@ -78,7 +78,7 @@ const deptSeries=catalogDefs.map(cat=>({
 const solidStackOrder=[4,7,9,11,0,3,1,5,10,2,6,8]
 const solidProfileRaw=[292.6,312.67,322,286.53,299.6,298.67,293.07,308,305.67,327.6,286.07,295.4,304.73,303.8,290.27,336,315.47,316.4,306.6,311.73,306.6,320.13,310.8,296.8,304.27,312.2,315.47,322,313.6,304.27]
 const waste30Values=normalizeSum(solidProfileRaw,totalSolidKg,1)
-const mtdTotalKg=round(waste30Values.slice(15).reduce((s,v)=>s+v,0),1) // 2025-12-01 ~ 12-15
+const mtdTotalKg=round(waste30Values.slice(15).reduce((s,v)=>s+v,0),1) // 2026-12-01 ~ 12-15
 const mtdRatio=mtdTotalKg/totalSolidKg
 const mtdPaidTarget=round(paidKg*mtdRatio,1)
 const mtdRecoveryTarget=round(mtdTotalKg-mtdPaidTarget,1)
@@ -291,7 +291,7 @@ function scrap(f:Filter) {
       return trendWave[si].map(k=>round(baseDaily*k,1))
     }),'kg')
 
-  // Aligned 12-day rolling window ending on asOf (2025-12-15) or selected period
+  // Aligned 12-day rolling window ending on asOf (2026-12-15) or selected period
   const pctDates=dates(f.period,12)
   const sIdx=f.shift?shifts.indexOf(f.shift):-1
   const paeAdj=spec.paeDelta+(sIdx>=0?[1.6,-1.9,0.5][sIdx]:0)+(f.period?((Number(f.period.replaceAll('-',''))%5)-2)*0.45:0)
@@ -325,5 +325,5 @@ function scrap(f:Filter) {
 
 export function sampleBoard(page:Page,filter:Filter):Envelope {
   const data=page==='solid'?solid:page==='line'?line(filter):scrap(filter)
-  return {snapshotId:'sample-v2-reconciled',asOf:'2025-12-15T16:00:00+08:00',data}
+  return {snapshotId:'sample-v2-reconciled',asOf:'2026-12-15T16:00:00+08:00',data}
 }

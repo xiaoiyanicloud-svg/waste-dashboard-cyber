@@ -9,6 +9,7 @@ import { defaults, parseRoute, routeFor } from './data/route.ts'
 import { BoardContext } from './ui/base.tsx'
 import { SolidBoard, LineBoard, ScrapBoard } from './ui/Boards.tsx'
 import { Filters } from './ui/Filters.tsx'
+import { pepsicoLogo } from './pepsico-logo.ts'
 import './theme.css'
 
 declare global { interface Window { WASTE_DASHBOARD_CONFIG?:unknown } }
@@ -19,13 +20,7 @@ function subscribe(listener:()=>void){
   return ()=>window.removeEventListener('hashchange',listener)
 }
 function Brand(){
-  return <div className="brand" role="img" aria-label="PepsiCo">
-    <svg aria-hidden="true" viewBox="0 0 54 36" fill="none">
-      <path d="M1 21C8 9 24 0 51 3C38 23 20 45 1 21Z" fill="#ffbe29"/>
-      <path d="M1 21C17 40 40 19 51 3" stroke="#e8910b" strokeWidth="2.8"/>
-      <path d="M5 21C21 28 33 10 46 7" stroke="#fff2bd" strokeWidth="2.2"/>
-    </svg><span>PepsiCo</span>
-  </div>
+  return <div className="brand"><img src={pepsicoLogo} alt="PepsiCo" width={1551} height={469}/></div>
 }
 function Failure({message,retry}:{message:string,retry:()=>void}){
   return <div className="surface board-error" role="alert"><h2>{message}</h2>
@@ -88,7 +83,7 @@ function Dashboard({source}:{source:DataSource}){
     if(next!==location.hash)location.hash=next
   }
   useEffect(()=>{
-    document.title=(page==='solid'?'固废分析':titles[page]+' · '+filter.line)+' | 浪费统计看板 · 赛博科技版'
+    document.title=(page==='solid'?'固废分析':titles[page]+' · '+filter.line)+' | 浪费统计看板 · 百事'
     window.scrollTo(0,0)
   },[page,filter.line])
   const key=routeFor(page,filter)+'#'+attempt

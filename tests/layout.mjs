@@ -3,7 +3,7 @@ import { mkdir,writeFile } from 'node:fs/promises'
 import { join,resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 export const evidence=resolve('artifacts')
-export const offline=pathToFileURL(resolve('浪费统计看板-赛博科技版.html')).href
+export const offline=pathToFileURL(resolve('浪费统计看板-百事.html')).href
 export async function launch(channel) {
   return chromium.launch({channel,headless:true,args:['--disable-background-networking','--no-first-run']})
 }

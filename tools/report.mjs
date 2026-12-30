@@ -9,7 +9,7 @@ const tests=[...tap.matchAll(/^ok \d+ - (.*)$/gm)].map(m=>m[1].trim())
 const results=await json('artifacts/acceptance.json')
 const audit=await json('artifacts/audit.json')
 const browsers=Object.entries(results.browsers)
-const hold=await readFile('浪费统计看板-赛博科技版.html')
+const hold=await readFile('浪费统计看板-百事.html')
 const digest=createHash('sha256').update(hold).digest('hex')
 const datetime=new Intl.DateTimeFormat('zh-CN',{dateStyle:'long',timeStyle:'medium',timeZone:'Asia/Shanghai'}).format(new Date(results.finished))
 const count=browsers.reduce((sum,[,b])=>sum+b.layouts,0)
@@ -37,7 +37,7 @@ for(const [i,name,detail] of [
 const rows=(await read('docs/SCOPE.md')).split('\n').filter(v=>/^\| [SLC]\d\d /.test(v)).map(r=>r.split('|').slice(1,4).map(t=>t.trim().replaceAll(String.fromCharCode(96),'')))
 assert.equal(rows.length,29)
 const html=`<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>浪费统计看板 · 赛博科技版验收报告</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>浪费统计看板 · 百事验收报告</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;background:#030a18;color:#eef7ff;font:16px/1.7 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;background-image:radial-gradient(60% 45% at 15% 0%,rgba(0,115,255,.22),transparent 65%),radial-gradient(50% 40% at 88% 4%,rgba(0,217,255,.14),transparent 62%),linear-gradient(rgba(56,178,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(56,178,255,.045) 1px,transparent 1px);background-size:100% 100%,100% 100%,44px 44px,44px 44px}
 body{margin:0 auto;padding:32px 20px 60px;max-width:1140px}header{padding:32px 36px;border-radius:16px;background:linear-gradient(90deg,#00d9ff 0%,#2d96ff 42%,#ffbe29 78%,#e8294a 100%) top / 100% 3px no-repeat,linear-gradient(122deg,#002863 0%,#0049a6 55%,#006299 100%);color:white;box-shadow:0 16px 38px rgba(0,6,24,.6),0 0 28px rgba(0,130,255,.25)}
@@ -57,8 +57,8 @@ figcaption b{display:block;font-size:19px;color:#f4faff}img{width:100%;height:au
 @media print{html{background:white;color:#142742}body{padding:0}figure,section{break-inside:avoid;background:white;box-shadow:none;border:1px solid #cbd5e1}header{background:white;color:#123ea9;box-shadow:none;border:1px solid #123ea9}header div,header p,header strong{color:#123ea9}details:not([open]){display:none}}
 </style></head>
 <body>
-<header><div><strong>百事食品　/　浪费统计看板（赛博科技版）</strong><span>${datetime}　北京时间</span></div>
-<h1>赛博科技版前端验收通过</h1><p>三页看板保持原有全部原子功能不变，已完成百事食品品牌×赛博未来科技风重构，并在本机 Chrome 和 Edge 完成自动化回归。原版本未作任何修改。</p></header>
+<header><div><strong>百事食品　/　浪费统计看板（百事）</strong><span>${datetime}　北京时间</span></div>
+<h1>百事看板前端验收通过</h1><p>三页看板保持原有全部原子功能不变，已完成百事食品品牌×赛博未来科技风重构，并在本机 Chrome 和 Edge 完成自动化回归。</p></header>
 <section class="metrics"><div><b>29 / 29</b>展示模块</div><div><b>${tests.length} / ${tests.length}</b>数据与契约测试</div><div><b>${count} / ${count}</b>页面与尺寸组合</div><div><b>0</b>依赖审计发现项</div></section>
 <section><h2>交付范围与验证结果</h2><table>
 <thead><tr><th>检查项</th><th>证据与结论</th></tr></thead>
@@ -88,5 +88,5 @@ ${images.join('\n')}
 <footer>实际页面截图来自 Chrome，分辨率 1920 × 1080。源代码包的 artifacts 目录提供两款浏览器的原始记录及截图。<br>
 离线演示文件 SHA-256　<code>${digest}</code></footer>
 </body></html>`
-await writeFile('验收报告-赛博科技版.html',html,'utf8')
+await writeFile('验收报告-百事.html',html,'utf8')
 console.log(JSON.stringify({count,tests:tests.length,contrast,minRatio,digest,bytes:Buffer.byteLength(html)}))

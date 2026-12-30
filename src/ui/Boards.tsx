@@ -69,15 +69,15 @@ export function SolidBoard({data:d,link}:{data:Board<'solid'>,link:string}){
     <div className="solid-grid">
       <MatrixPanel name="disposalMtdByDept" data={d.disposalMtdByDept} title="环保处置对比" kind="stack" colors={paid} className="solid-disposal"/>
       <TwinCore data={d} link={link}/>
-      <MatrixPanel name="deptCategoryStacks" data={d.deptCategoryStacks} title="部门 × 分类废料分布（堆叠）" kind="stack" colors={departments} className="solid-stacks"/>
-      <MatrixPanel name="recoveryMtdByDept" data={d.recoveryMtdByDept} title="回收处置对比" kind="stack" colors={recovered} className="solid-recovery"/>
-      <MatrixPanel name="wasteLast30Days" data={d.wasteLast30Days} title="近 30 天废料重量趋势" kind="daily" className="solid-daily"/>
       <Panel name="top3" title="TOP3 数据" className="solid-top3">{d.top3&&<TopTable data={d.top3}/>}</Panel>
+      <MatrixPanel name="recoveryMtdByDept" data={d.recoveryMtdByDept} title="回收处置对比" kind="stack" colors={recovered} className="solid-recovery"/>
+      <MatrixPanel name="deptCategoryStacks" data={d.deptCategoryStacks} title="部门 × 分类废料分布（堆叠）" kind="stack" colors={departments} className="solid-stacks"/>
       <Panel name="categoryRanking" title="各分类废料重量排行" className="rank-panel solid-rank"
         extra={<div className="rank-key"><span><Mark color="var(--orange)"/>付费处置</span>
           <span><Mark color="var(--green)"/>变卖回收</span><span className="unit">kg</span></div>}>
         {d.categoryRanking&&<RankingBars data={d.categoryRanking} link={link}/>}
       </Panel>
+      <MatrixPanel name="wasteLast30Days" data={d.wasteLast30Days} title="近 30 天废料重量趋势" kind="daily" className="solid-daily"/>
     </div>
   </>
 }

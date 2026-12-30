@@ -70,7 +70,7 @@
   .solid-grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
     grid-template-rows:350px 260px 260px 270px;
-    grid-template-areas:"twin twin" "disposal recovery" "stacks daily" "top3 rank";
+    grid-template-areas:"twin twin" "disposal recovery" "top3 stacks" "rank daily";
   }
   .solid-rank .rank-list{display:flex;flex-direction:column;margin-top:6px}
   .solid-rank .rank-row{grid-template-columns:6em 1fr 4.8em}
@@ -117,7 +117,8 @@
 @media(max-width:800px){
   :root{--row:320px;--shell:14px;--kpi:102px;--pad:17px;--control:42px;--font:15px;--small:13px;--heading:17px}
   .masthead{gap:0;flex-wrap:wrap;min-height:0;padding-top:13px}
-  .brand{font-size:22px;padding-right:0}
+  .brand{padding-right:0}
+  .brand img{height:28px;width:auto}
   .brand:after{display:none}
   .source-note{font-size:12px}
   .masthead nav{width:100%;order:3;gap:0;justify-content:space-around;margin-top:4px}
@@ -132,7 +133,7 @@
   .solid-grid{
     grid-template-columns:minmax(0,1fr);
     grid-template-rows:310px repeat(6,var(--row));
-    grid-template-areas:"twin" "disposal" "recovery" "stacks" "daily" "top3" "rank";
+    grid-template-areas:"twin" "disposal" "recovery" "top3" "stacks" "daily" "rank";
   }
   .twin-hint{display:none}
   .scrap-grid{grid-template-rows:265px 260px 248px 248px auto}

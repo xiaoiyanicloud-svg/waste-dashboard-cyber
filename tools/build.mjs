@@ -48,7 +48,7 @@ if(watch) {
     .replace('<script src="./config.js"></script>','<script>window.WASTE_DASHBOARD_CONFIG={mode:"mock"}</script>')
     .replace('<script src="./app.js"></script>',()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>')
   const licenses=await readFile('docs/THIRD-PARTY-NOTICES.txt','utf8')
-  const destination=resolve('浪费统计看板-赛博科技版.html')
+  const destination=resolve('浪费统计看板-百事.html')
   await writeFile(destination, portable+'\n<!--\n'+licenses.replaceAll('--','—')+'\n-->\n','utf8')
   console.log('Dist assets: '+jsName+', '+cssName)
   console.log('Offline: '+destination)

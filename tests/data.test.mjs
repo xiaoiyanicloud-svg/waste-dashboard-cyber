@@ -50,8 +50,8 @@ test('04 固废页全口径闭合：总重、付费、回收、MTD、堆叠、TO
   assert.equal(s.categoryRanking.filter(r=>r.treatment==='recovery').reduce((a,b)=>a+Math.round(b.weightKg*10),0),45100)
   // 30天趋势合计 = 月度总重
   assert.equal(s.wasteLast30Days.labels.length,30)
-  assert.equal(s.wasteLast30Days.labels[0],'2025-11-16')
-  assert.equal(s.wasteLast30Days.labels.at(-1),'2025-12-15')
+  assert.equal(s.wasteLast30Days.labels[0],'2026-11-16')
+  assert.equal(s.wasteLast30Days.labels.at(-1),'2026-12-15')
   const total30=s.wasteLast30Days.series[0].values.reduce((a,v)=>a+Math.round(v*10),0)
   assert.equal(total30,91766)
   // MTD 环保 + 回收合计 = 近 15 天（12/01 ~ 12/15）总重，保留原稿部门1–4与系列名
@@ -92,7 +92,7 @@ test('05 跨页全口径闭合：PCS0+STAX-1=全厂、工序=30天废薯片、�
   assert.equal(s.paeTrend.labels.length,12)
   assert.equal(s.overweightTrend.labels.length,12)
   assert.deepEqual(s.paeTrend.labels,s.overweightTrend.labels)
-  assert.equal(s.paeTrend.labels.at(-1),'2025-12-15')
+  assert.equal(s.paeTrend.labels.at(-1),'2026-12-15')
   for(const g of groups){
     const wf=s['waterfalls.'+g]
     assert.equal(wf.steps.length,5)
